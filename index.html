@@ -2,36 +2,59 @@
 <html lang="uz"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Ruxsora uchun</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Great+Vibes&display=swap">
 <style>
-html,body{margin:0;height:100%;background:#05030a;color:#f3e6d0;font-family:Georgia,"Times New Roman",serif;overflow:hidden}
+:root{--g:#e6c27d;--g2:#fff1cf;--r:#ff7a9c}
+html,body{margin:0;height:100%;background:#05030a;color:#f6ead6;font-family:"Cormorant Garamond",Georgia,serif;overflow:hidden}
+.aur{position:fixed;inset:-20%;background:radial-gradient(40% 35% at 25% 30%,rgba(120,60,200,.38),transparent 70%),radial-gradient(35% 30% at 75% 68%,rgba(255,90,140,.24),transparent 70%),radial-gradient(30% 30% at 58% 12%,rgba(60,120,255,.18),transparent 70%);filter:blur(30px);animation:dr 26s ease-in-out infinite alternate}
+@keyframes dr{to{transform:translate3d(4%,3%,0) rotate(6deg) scale(1.1)}}
 canvas{position:fixed;inset:0}
 .ov{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:28px;box-sizing:border-box;transition:opacity 1.6s;pointer-events:none;opacity:0}
 .ov.on{opacity:1;pointer-events:auto}
-#start{opacity:1;pointer-events:auto;background:#05030a;z-index:5}
+#start{opacity:1;pointer-events:auto;z-index:5}
 #start.off{opacity:0;pointer-events:none}
-button{background:none;border:1px solid #d9b26f;color:#d9b26f;padding:14px 38px;font:18px Georgia,serif;letter-spacing:3px;border-radius:40px;cursor:pointer;margin-top:30px}
-button:hover{background:#d9b26f;color:#05030a}
-h1{font-weight:400;letter-spacing:6px;font-size:clamp(20px,5vw,30px);color:#d9b26f;margin:0}
-p.s{opacity:.55;font-size:15px;margin:14px 0 0}
-#let{max-width:560px;font-style:italic;font-size:clamp(18px,4.4vw,24px);line-height:1.75;white-space:pre-wrap;text-align:left;text-shadow:0 0 18px #000}
-#fin{font-size:clamp(26px,7vw,48px);color:#d9b26f;letter-spacing:2px;margin-top:min(46vh,340px)}
-#mu{position:fixed;top:calc(14px + env(safe-area-inset-top,0px));right:16px;font:13px system-ui;opacity:.5;cursor:pointer;z-index:6}
+h1,.gold{background:linear-gradient(90deg,#b8863b,var(--g2),#b8863b);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sh 6s linear infinite}
+@keyframes sh{to{background-position:-220% 0}}
+h1{font-weight:500;letter-spacing:10px;font-size:clamp(34px,10vw,64px);margin:0 0 0 10px;text-shadow:0 0 40px rgba(230,194,125,.25)}
+p.s{opacity:.7;font-size:20px;font-style:italic;margin:14px 0 0}
+p.sm{font-size:15px;opacity:.5}
+button{background:rgba(230,194,125,.06);border:1px solid var(--g);color:var(--g);padding:14px 40px;font:500 19px "Cormorant Garamond",Georgia,serif;letter-spacing:4px;border-radius:40px;cursor:pointer;margin-top:34px;animation:pl 3s ease-in-out infinite;transition:background .3s,color .3s}
+button:hover,button:focus-visible{background:var(--g);color:#05030a;outline:none}
+@keyframes pl{0%,100%{box-shadow:0 0 0 0 rgba(230,194,125,.35)}50%{box-shadow:0 0 0 14px rgba(230,194,125,0)}}
+.card{max-width:580px;max-height:80vh;overflow:auto;padding:36px 32px;border-radius:24px;background:linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,.02));border:1px solid rgba(230,194,125,.38);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 0 70px rgba(255,120,160,.14),inset 0 0 40px rgba(255,255,255,.03);scrollbar-width:none}
+.card::-webkit-scrollbar{display:none}
+#let{font-style:italic;font-size:clamp(20px,4.8vw,26px);line-height:1.7;white-space:pre-wrap;text-align:left;text-shadow:0 0 18px #000}
+#let::after{content:"";display:inline-block;width:2px;height:1em;background:var(--g);margin-left:3px;vertical-align:-.15em;animation:bl 1s steps(1) infinite}
+@keyframes bl{50%{opacity:0}}
+.hint{margin-top:16px;font-size:15px;opacity:.4;font-style:italic}
+#fin{font-family:"Great Vibes","Cormorant Garamond",cursive;font-size:clamp(38px,10vw,72px);margin-top:min(44vh,330px);line-height:1.1;filter:drop-shadow(0 0 22px rgba(255,122,156,.45))}
+#re{margin-top:22px;font-size:16px;padding:10px 28px;opacity:0;animation:fi 2s 4s forwards,pl 3s ease-in-out infinite}
+@keyframes fi{to{opacity:.85}}
+#mu{position:fixed;top:calc(14px + env(safe-area-inset-top,0px));right:16px;font:15px "Cormorant Garamond",serif;opacity:.55;cursor:pointer;z-index:6;letter-spacing:1px}
+@media (prefers-reduced-motion:reduce){.aur,h1,.gold,button{animation:none}}
 </style></head><body>
+<div class="aur"></div>
 <canvas id="cv"></canvas>
 <div id="mu">♪ ovoz</div>
-<div class="ov on" id="start"><h1>RUXSORA</h1><p class="s">bu sahifa faqat sen uchun</p><button id="go">BOSHLASH</button><p class="s" style="font-size:12px">ovozni yoqib qo‘y</p></div>
-<div class="ov" id="lt"><div id="let"></div></div>
-<div class="ov" id="fe"><div id="fin">Seni yaxshi ko‘raman, Ruxsora.</div></div>
+<div class="ov on" id="start"><h1>RUXSORA</h1><p class="s">bu sahifa faqat sen uchun</p><button id="go">BOSHLASH</button><p class="s sm">ovozni yoqib qo‘y</p></div>
+<div class="ov" id="lt"><div class="card" id="cd"><div id="let"></div></div></div>
+<div class="ov" id="fe"><div id="fin" class="gold">Seni yaxshi ko‘raman, Ruxsora.</div><button id="re">QAYTA KO‘RISH</button></div>
 <script>
 // === SHU YERNI O‘ZGARTIRING ===
 var NAME="Ruxsora";
-var LETTER="Ruxsora,\n\nBiz ko‘p gapirmaymiz, lekin men bir narsani bilaman: seni uchratganimdan beri hayotim boshqacha ma’no kasb etdi.\n\nSen yonimda bo‘lganingda dunyo shovqini susayadi. Sen kulsang, kunim tuzaladi. Sen jim bo‘lsang ham, men seni eshitaman.\n\nhar kuni seni sog'inaman. sevishimni har kuni aytgim keladi.\n\nSen mening eng yaxshi qarorimsan.";
+var LETTER="Ruxsora,\n\nBiz ko‘p gapirmaymiz, lekin men bir narsani bilaman: seni uchratganimdan beri hayotim boshqacha ma’no kasb etdi.\n\nSen yonimda bo‘lganingda dunyo shovqini susayadi. Sen kulsang, kunim tuzaladi. Sen jim bo‘lsang ham, men seni eshitaman.\n\nQo‘lingni so‘ragan kuni men senga bir umrlik va‘da berdim. Bugun uni yana takrorlayman: har ertaga seni birinchi o‘ylayman.\n\nSen mening eng yaxshi qarorimsan.";
 // ==============================
-var cv=document.getElementById("cv"),g=cv.getContext("2d"),W,H,D=Math.min(devicePixelRatio||1,2),P=[],N=1500,T=0;
+function $(i){return document.getElementById(i)}
+function C(r,gr,b,a){return "rgba("+r+","+gr+","+b+","+a+")"}
+var cv=$("cv"),g=cv.getContext("2d"),W,H,D=Math.min(devicePixelRatio||1,2),P=[],S=[],SS=[],HT=[],N=innerWidth<600?1100:1700,T=0,mx=-999,my=-999,mode="sky",fin=0,fast=0;
 function rs(){W=innerWidth;H=innerHeight;cv.width=W*D;cv.height=H*D;cv.style.width=W+"px";cv.style.height=H+"px";g.setTransform(D,0,0,D,0,0)}
 addEventListener("resize",rs);rs();
-for(var i=0;i<N;i++){var x=Math.random()*W,y=Math.random()*H;P.push({x:x,y:y,hx:x,hy:y,tx:x,ty:y,s:Math.random()*2+.5,r:Math.random()*1.4+.4,e:.03+Math.random()*.04})}
-var mode="sky";
+for(var i=0;i<N;i++){var x=Math.random()*W,y=Math.random()*H;P.push({x:x,y:y,hx:x,hy:y,tx:x,ty:y,s:Math.random()*2+.5,r:Math.random()*1.4+.5,c:Math.random(),e:.03+Math.random()*.04})}
+for(i=0;i<170;i++)S.push({x:Math.random(),y:Math.random(),r:Math.random()*1.1+.2,s:Math.random()*2+.5})
+addEventListener("pointermove",function(e){mx=e.clientX;my=e.clientY});
+addEventListener("pointerdown",function(e){mx=e.clientX;my=e.clientY});
+addEventListener("pointerup",function(){mx=-999;my=-999});
 function sh(a){for(var i=a.length-1;i>0;i--){var j=Math.random()*(i+1)|0,t=a[i];a[i]=a[j];a[j]=t}return a}
 function textPts(s){var c=document.createElement("canvas");c.width=W;c.height=H;var q=c.getContext("2d");
 var fs=Math.min(W/(s.length*.62),160);q.font="bold "+fs+"px Georgia,serif";q.textAlign="center";q.textBaseline="middle";q.fillStyle="#fff";q.fillText(s,W/2,H/2);
@@ -40,30 +63,46 @@ for(var y=0;y<H;y+=st)for(var x=0;x<W;x+=st)if(d[(y*W+x)*4+3]>128)o.push([x,y]);
 function heartPts(){var o=[],sc=Math.min(W,H)/38;for(var i=0;i<N;i++){var t=Math.random()*6.2832,k=Math.sqrt(Math.random()),a=16*Math.pow(Math.sin(t),3),b=13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t);
 var e=Math.random()<.55?1:k;o.push([W/2+a*sc*e,H*.42-b*sc*e])}return o}
 function setT(a){P.forEach(function(p,i){if(!a){p.tx=p.hx;p.ty=p.hy}else{var t=a[i%a.length];p.tx=t[0]+(Math.random()-.5)*2;p.ty=t[1]+(Math.random()-.5)*2}})}
-function loop(){T+=.016;g.clearRect(0,0,W,H);
+function shoot(){var l=Math.random()*W*.8;SS.push({x:l,y:Math.random()*H*.4,vx:7+Math.random()*5,vy:3+Math.random()*3,l:1})}
+setInterval(function(){if(SS.length<2)shoot()},3200);
+function loop(){T+=.016;g.globalCompositeOperation="source-over";g.clearRect(0,0,W,H);
+S.forEach(function(s,i){var a=.25+.55*Math.abs(Math.sin(T*s.s*.6+i));g.fillStyle=C(255,240,215,a);g.fillRect(s.x*W,s.y*H,s.r,s.r)});
+for(var k=SS.length-1;k>=0;k--){var m=SS[k];m.x+=m.vx;m.y+=m.vy;m.l-=.012;if(m.l<=0){SS.splice(k,1);continue}
+var gr=g.createLinearGradient(m.x,m.y,m.x-m.vx*9,m.y-m.vy*9);gr.addColorStop(0,C(255,241,207,m.l));gr.addColorStop(1,C(255,241,207,0));
+g.strokeStyle=gr;g.lineWidth=1.6;g.beginPath();g.moveTo(m.x,m.y);g.lineTo(m.x-m.vx*9,m.y-m.vy*9);g.stroke()}
+g.globalCompositeOperation="lighter";
+var bs=mode=="heart"?1+.05*Math.pow(Math.sin(T*3)*.5+.5,4):1;
 for(var i=0;i<N;i++){var p=P[i];
 if(mode=="sky"){p.hy-=.03*p.s;if(p.hy<0)p.hy=H;if(!p.tt){p.tx=p.hx;p.ty=p.hy}}
 p.x+=(p.tx-p.x)*p.e;p.y+=(p.ty-p.y)*p.e;
-var a=.45+.55*Math.sin(T*p.s*1.3+i);
-g.fillStyle=mode=="heart"?"rgba(255,120,150,"+a+")":"rgba(240,208,150,"+a+")";
-g.fillRect(p.x,p.y,p.r,p.r)}
+var dx=p.x-mx,dy=p.y-my,d=Math.sqrt(dx*dx+dy*dy);if(mode!="name"&&d<110&&d>0){var f=(110-d)/110*9;p.x+=dx/d*f;p.y+=dy/d*f}
+var X=p.x,Y=p.y;if(mode=="heart"){X=W/2+(X-W/2)*bs;Y=H*.42+(Y-H*.42)*bs}
+var a=Math.max(.06,.45+.55*Math.sin(T*p.s*1.3+i)),r,gg,b;
+if(mode=="heart"){r=255;gg=100+p.c*70|0;b=150}else if(p.c<.2){r=255;gg=170;b=190}else{r=240;gg=208;b=150}
+g.fillStyle=C(r,gg,b,a);g.fillRect(X,Y,p.r*1.5,p.r*1.5);
+if(p.c>.92){g.fillStyle=C(r,gg,b,a*.18);g.beginPath();g.arc(X,Y,p.r*5,0,6.283);g.fill()}}
+if(fin&&HT.length<36&&Math.random()<.07)HT.push({x:Math.random()*W,y:H+20,v:.6+Math.random()*1.2,s:10+Math.random()*16,w:Math.random()*6});
+g.textAlign="center";
+for(k=HT.length-1;k>=0;k--){var h=HT[k];h.y-=h.v;h.x+=Math.sin(T*1.5+h.w)*.5;if(h.y<-30){HT.splice(k,1);continue}
+g.font=h.s+"px serif";g.fillStyle=C(255,110,150,Math.min(.7,h.y/H+.2));g.fillText("\u2665",h.x,h.y)}
 requestAnimationFrame(loop)}
 loop();
-// ovoz: yumshoq akkordlar
+// ovoz: yumshoq akkordlar + aks-sado
 var ac,mg,muted=false;
-function music(){try{ac=new (window.AudioContext||window.webkitAudioContext)();mg=ac.createGain();mg.gain.value=.0;mg.gain.linearRampToValueAtTime(.12,ac.currentTime+4);mg.connect(ac.destination);
+function music(){try{ac=new (window.AudioContext||window.webkitAudioContext)();mg=ac.createGain();mg.gain.value=0;mg.gain.linearRampToValueAtTime(.12,ac.currentTime+4);
+var dl=ac.createDelay(1),fb=ac.createGain();dl.delayTime.value=.5;fb.gain.value=.4;dl.connect(fb);fb.connect(dl);mg.connect(dl);dl.connect(ac.destination);mg.connect(ac.destination);
 var ch=[[220,261.6,329.6],[174.6,220,261.6],[261.6,329.6,392],[196,246.9,293.7]],n=0;
-function play(){ch[n%4].forEach(function(f){[1,2].forEach(function(m){var o=ac.createOscillator(),v=ac.createGain();o.type="sine";o.frequency.value=f*m/(m==2?2:1)*(m==2?2.005:1);
+function play(){ch[n%4].forEach(function(f){[1,2].forEach(function(m){var o=ac.createOscillator(),v=ac.createGain();o.type="sine";o.frequency.value=m==1?f:f*2.005;
 v.gain.setValueAtTime(0,ac.currentTime);v.gain.linearRampToValueAtTime(m==2?.12:.3,ac.currentTime+2);v.gain.linearRampToValueAtTime(0,ac.currentTime+6);o.connect(v);v.connect(mg);o.start();o.stop(ac.currentTime+6.2)})});n++}
 play();setInterval(play,5000)}catch(e){}}
-document.getElementById("mu").onclick=function(){muted=!muted;if(mg)mg.gain.value=muted?0:.12;this.style.opacity=muted?.2:.5};
-function $(i){return document.getElementById(i)}
-function type(el,s,cb){var i=0;(function n(){el.textContent=s.slice(0,++i);if(i<s.length)setTimeout(n,/[.,:]$/.test(s[i-1])?260:55);else cb&&cb()})()}
+$("mu").onclick=function(){muted=!muted;if(mg)mg.gain.value=muted?0:.12;this.style.opacity=muted?.2:.55};
+function type(el,s,cb){var i=0,cd=$("cd");(function n(){el.textContent=s.slice(0,++i);cd.scrollTop=cd.scrollHeight;if(i<s.length)setTimeout(n,fast?9:(/[.,:]$/.test(s[i-1])?260:55));else cb&&cb()})()}
+$("re").onclick=function(){location.reload()};
 $("go").onclick=function(){
 music();$("start").classList.add("off");
 setTimeout(function(){mode="name";P.forEach(function(p){p.tt=1});setT(textPts(NAME.toUpperCase()))},1200);
 setTimeout(function(){setT(null);mode="sky";P.forEach(function(p){p.tt=0})},6200);
 setTimeout(function(){$("lt").classList.add("on");type($("let"),LETTER,function(){
 setTimeout(function(){$("lt").classList.remove("on");mode="heart";P.forEach(function(p){p.tt=1});setT(heartPts());
-setTimeout(function(){$("fe").classList.add("on")},3500)},3500)})},8200)}
+setTimeout(function(){$("fe").classList.add("on");fin=1},3500)},3500)})},8200)}
 </script></body></html>
