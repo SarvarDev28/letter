@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="uz"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ruxsora uchun</title>
+<style>
+html,body{margin:0;height:100%;background:#05030a;color:#f3e6d0;font-family:Georgia,"Times New Roman",serif;overflow:hidden}
+canvas{position:fixed;inset:0}
+.ov{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:28px;box-sizing:border-box;transition:opacity 1.6s;pointer-events:none;opacity:0}
+.ov.on{opacity:1;pointer-events:auto}
+#start{opacity:1;pointer-events:auto;background:#05030a;z-index:5}
+#start.off{opacity:0;pointer-events:none}
+button{background:none;border:1px solid #d9b26f;color:#d9b26f;padding:14px 38px;font:18px Georgia,serif;letter-spacing:3px;border-radius:40px;cursor:pointer;margin-top:30px}
+button:hover{background:#d9b26f;color:#05030a}
+h1{font-weight:400;letter-spacing:6px;font-size:clamp(20px,5vw,30px);color:#d9b26f;margin:0}
+p.s{opacity:.55;font-size:15px;margin:14px 0 0}
+#let{max-width:560px;font-style:italic;font-size:clamp(18px,4.4vw,24px);line-height:1.75;white-space:pre-wrap;text-align:left;text-shadow:0 0 18px #000}
+#fin{font-size:clamp(26px,7vw,48px);color:#d9b26f;letter-spacing:2px;margin-top:min(46vh,340px)}
+#mu{position:fixed;top:calc(14px + env(safe-area-inset-top,0px));right:16px;font:13px system-ui;opacity:.5;cursor:pointer;z-index:6}
+</style></head><body>
+<canvas id="cv"></canvas>
+<div id="mu">♪ ovoz</div>
+<div class="ov on" id="start"><h1>RUXSORA</h1><p class="s">bu sahifa faqat sen uchun</p><button id="go">BOSHLASH</button><p class="s" style="font-size:12px">ovozni yoqib qo‘y</p></div>
+<div class="ov" id="lt"><div id="let"></div></div>
+<div class="ov" id="fe"><div id="fin">Seni yaxshi ko‘raman, Ruxsora.</div></div>
+<script>
+// === SHU YERNI O‘ZGARTIRING ===
+var NAME="Ruxsora";
+var LETTER="Ruxsora,\n\nBiz ko‘p gapirmaymiz, lekin men bir narsani bilaman: seni uchratganimdan beri hayotim boshqacha ma’no kasb etdi.\n\nSen yonimda bo‘lganingda dunyo shovqini susayadi. Sen kulsang, kunim tuzaladi. Sen jim bo‘lsang ham, men seni eshitaman.\n\nQo‘lingni so‘ragan kuni men senga bir umrlik va‘da berdim. Bugun uni yana takrorlayman: har ertaga seni birinchi o‘ylayman.\n\nSen mening eng yaxshi qarorimsan.";
+// ==============================
+var cv=document.getElementById("cv"),g=cv.getContext("2d"),W,H,D=Math.min(devicePixelRatio||1,2),P=[],N=1500,T=0;
+function rs(){W=innerWidth;H=innerHeight;cv.width=W*D;cv.height=H*D;cv.style.width=W+"px";cv.style.height=H+"px";g.setTransform(D,0,0,D,0,0)}
+addEventListener("resize",rs);rs();
+for(var i=0;i<N;i++){var x=Math.random()*W,y=Math.random()*H;P.push({x:x,y:y,hx:x,hy:y,tx:x,ty:y,s:Math.random()*2+.5,r:Math.random()*1.4+.4,e:.03+Math.random()*.04})}
+var mode="sky";
+function sh(a){for(var i=a.length-1;i>0;i--){var j=Math.random()*(i+1)|0,t=a[i];a[i]=a[j];a[j]=t}return a}
+function textPts(s){var c=document.createElement("canvas");c.width=W;c.height=H;var q=c.getContext("2d");
+var fs=Math.min(W/(s.length*.62),160);q.font="bold "+fs+"px Georgia,serif";q.textAlign="center";q.textBaseline="middle";q.fillStyle="#fff";q.fillText(s,W/2,H/2);
+var d=q.getImageData(0,0,W,H).data,o=[],st=Math.max(3,fs/22|0);
+for(var y=0;y<H;y+=st)for(var x=0;x<W;x+=st)if(d[(y*W+x)*4+3]>128)o.push([x,y]);return sh(o)}
+function heartPts(){var o=[],sc=Math.min(W,H)/38;for(var i=0;i<N;i++){var t=Math.random()*6.2832,k=Math.sqrt(Math.random()),a=16*Math.pow(Math.sin(t),3),b=13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t);
+var e=Math.random()<.55?1:k;o.push([W/2+a*sc*e,H*.42-b*sc*e])}return o}
+function setT(a){P.forEach(function(p,i){if(!a){p.tx=p.hx;p.ty=p.hy}else{var t=a[i%a.length];p.tx=t[0]+(Math.random()-.5)*2;p.ty=t[1]+(Math.random()-.5)*2}})}
+function loop(){T+=.016;g.clearRect(0,0,W,H);
+for(var i=0;i<N;i++){var p=P[i];
+if(mode=="sky"){p.hy-=.03*p.s;if(p.hy<0)p.hy=H;if(!p.tt){p.tx=p.hx;p.ty=p.hy}}
+p.x+=(p.tx-p.x)*p.e;p.y+=(p.ty-p.y)*p.e;
+var a=.45+.55*Math.sin(T*p.s*1.3+i);
+g.fillStyle=mode=="heart"?"rgba(255,120,150,"+a+")":"rgba(240,208,150,"+a+")";
+g.fillRect(p.x,p.y,p.r,p.r)}
+requestAnimationFrame(loop)}
+loop();
+// ovoz: yumshoq akkordlar
+var ac,mg,muted=false;
+function music(){try{ac=new (window.AudioContext||window.webkitAudioContext)();mg=ac.createGain();mg.gain.value=.0;mg.gain.linearRampToValueAtTime(.12,ac.currentTime+4);mg.connect(ac.destination);
+var ch=[[220,261.6,329.6],[174.6,220,261.6],[261.6,329.6,392],[196,246.9,293.7]],n=0;
+function play(){ch[n%4].forEach(function(f){[1,2].forEach(function(m){var o=ac.createOscillator(),v=ac.createGain();o.type="sine";o.frequency.value=f*m/(m==2?2:1)*(m==2?2.005:1);
+v.gain.setValueAtTime(0,ac.currentTime);v.gain.linearRampToValueAtTime(m==2?.12:.3,ac.currentTime+2);v.gain.linearRampToValueAtTime(0,ac.currentTime+6);o.connect(v);v.connect(mg);o.start();o.stop(ac.currentTime+6.2)})});n++}
+play();setInterval(play,5000)}catch(e){}}
+document.getElementById("mu").onclick=function(){muted=!muted;if(mg)mg.gain.value=muted?0:.12;this.style.opacity=muted?.2:.5};
+function $(i){return document.getElementById(i)}
+function type(el,s,cb){var i=0;(function n(){el.textContent=s.slice(0,++i);if(i<s.length)setTimeout(n,/[.,:]$/.test(s[i-1])?260:55);else cb&&cb()})()}
+$("go").onclick=function(){
+music();$("start").classList.add("off");
+setTimeout(function(){mode="name";P.forEach(function(p){p.tt=1});setT(textPts(NAME.toUpperCase()))},1200);
+setTimeout(function(){setT(null);mode="sky";P.forEach(function(p){p.tt=0})},6200);
+setTimeout(function(){$("lt").classList.add("on");type($("let"),LETTER,function(){
+setTimeout(function(){$("lt").classList.remove("on");mode="heart";P.forEach(function(p){p.tt=1});setT(heartPts());
+setTimeout(function(){$("fe").classList.add("on")},3500)},3500)})},8200)}
+</script></body></html>
