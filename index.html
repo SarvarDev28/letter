@@ -57,7 +57,7 @@ addEventListener("pointerdown",function(e){mx=e.clientX;my=e.clientY});
 addEventListener("pointerup",function(){mx=-999;my=-999});
 function sh(a){for(var i=a.length-1;i>0;i--){var j=Math.random()*(i+1)|0,t=a[i];a[i]=a[j];a[j]=t}return a}
 function textPts(s){var c=document.createElement("canvas");c.width=W;c.height=H;var q=c.getContext("2d");
-var fs=Math.min(W/(s.length*.62),160);q.font="bold "+fs+"px Georgia,serif";q.textAlign="center";q.textBaseline="middle";q.fillStyle="#fff";q.fillText(s,W/2,H/2);
+q.font="bold 100px Georgia,serif";var fs=Math.min(160,W*.84/q.measureText(s).width*100);q.font="bold "+fs+"px Georgia,serif";q.textAlign="center";q.textBaseline="middle";q.fillStyle="#fff";q.fillText(s,W/2,H/2);
 var d=q.getImageData(0,0,W,H).data,o=[],st=Math.max(3,fs/22|0);
 for(var y=0;y<H;y+=st)for(var x=0;x<W;x+=st)if(d[(y*W+x)*4+3]>128)o.push([x,y]);return sh(o)}
 function heartPts(){var o=[],sc=Math.min(W,H)/38;for(var i=0;i<N;i++){var t=Math.random()*6.2832,k=Math.sqrt(Math.random()),a=16*Math.pow(Math.sin(t),3),b=13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t);
